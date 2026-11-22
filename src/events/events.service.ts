@@ -4,6 +4,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Event, Session } from './events.type.js';
 import type { CreateEventDto } from './dto/create-event.dto.js';
 import type { EventQueryDto } from './dto/event-query.dto.js';
+import { title } from 'process';
 
 @Injectable()
 export class EventsService {
@@ -12,15 +13,17 @@ export class EventsService {
     {
       id: 1,
       title: 'Technology',
+      image: "https://images.unsplash.com/photo-1517457133997-cca417e4a561?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1000&h=720",
       description: 'Technology events which every talented guy will participate on freely',
       location: 'Addis Ababa',
-      eventDate: '2027-10-12',
-      category: 'Technology',
+      eventDate: "2026-12-15T09:00:00.000Z",
+      category: 'community',
       isPublished: false,
     },
     {
       id: 2,
       title: 'Science and Technology',
+      image: "",
       description: 'Science and Technology events which every talented guy will participate on freely',
       location: 'Mexico',
       eventDate: '2026-12-12',
@@ -30,6 +33,7 @@ export class EventsService {
     {
       id: 3,
       title: 'Shopping',
+      image: "https://images.unsplash.com/photo-1663162550974-aaf76bcdeedf?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1000&h=720",
       description: '11th Shopping of books',
       location: 'Addis Ababa University',
       eventDate: '2026-11-12',
@@ -39,15 +43,17 @@ export class EventsService {
     {
       id: 4,
       title: 'Welcoming for new students',
+      image: "",
       description: 'Very hot and pleasant welcoming program for fresh students',
       location: 'IBT',
       eventDate: '2026-11-30',
-      category: 'welcoming',
+      category: 'community',
       isPublished: false,
     },
     {
       id: 5,
       title: '30 years of anniversary',
+      image: "",
       description: '30th anniversary of our incredible journey',
       location: 'Addis Ababa Science and Technology',
       eventDate: '2027-10-12',
@@ -92,8 +98,18 @@ export class EventsService {
   ];
 
   
-  findAll(query: EventQueryDto): Event[] {
+  findAll(query: EventQueryDto): {
+
+    items: Event[],
+    total: number,
+    page: number,
+    limit: number,
+    totalPage: number
+
+  } { 
+
     const {
+    
       category,
       location,
       isPublished,
@@ -145,7 +161,15 @@ export class EventsService {
 
     const items = sortedEvents.slice(start, end);
 
-    return items;
+    // return items;
+    return {
+      items,
+      total: sortedEvents.length,
+      page, 
+      limit, 
+      totalPage: (sortedEvents.length / limit)
+
+    }
   }
 
   findUpcoming(): Event[] {
@@ -205,6 +229,14 @@ export class EventsService {
   const newEvent = {
     ...dto,
     id: newId,
+    title: dto.title,
+    image: dto.image,
+    description: dto.description,
+    eventDate: dto.eventDate,
+    category: dto.category,
+    location: dto.location,
+    isPublished: dto.isPublished
+
   };
 
   this.events.push(newEvent);

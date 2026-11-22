@@ -15,11 +15,14 @@ import { CreateEventDto } from './dto/create-event.dto.js';
 import { EventQueryDto } from './dto/event-query.dto.js';
 import { UseGuards } from '@nestjs/common';
 import { roleGaurds } from '../auth/auth.guard.js';
+import { ApiKeyGuards } from '../api/api-key.guard.js';
+import { UseInterceptors } from '@nestjs/common';
+import { TimingInterceptor } from '../common/timing/timing.interceptor.js';
 
 
 
 
-
+@UseInterceptors(TimingInterceptor)
 @Controller('events')
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
@@ -31,9 +34,7 @@ export class EventsController {
     return this.eventsService.findAll(query);
   }
   
-  // @Get('upcoming')
-  // findUpcoming()
-
+ 
   @Get('upcoming')
   findUpcoming() {
     return this.eventsService.findUpcoming();
@@ -72,6 +73,7 @@ export class EventsController {
 
   // POST /api/events
   // @UseGuards(roleGaurds)
+  @UseGuards(ApiKeyGuards)
   @Post()
   create(@Body() dto: CreateEventDto) {
     return this.eventsService.create(dto);

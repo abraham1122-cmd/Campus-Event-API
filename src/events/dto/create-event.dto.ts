@@ -7,12 +7,16 @@ import {
   IsNotEmpty,
   // IsDateString,
   IsBoolean,
+  IsUrl
 } from 'class-validator';
 
 export class CreateEventDto {
   @IsString()
   @IsNotEmpty()
   title!: string;
+
+  @IsUrl()
+  image: string;
 
   @IsString()
   @IsNotEmpty()
@@ -32,4 +36,5 @@ export class CreateEventDto {
 
   @IsBoolean()
   isPublished!: boolean;
+
 }
