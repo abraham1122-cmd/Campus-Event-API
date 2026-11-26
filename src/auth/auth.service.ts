@@ -13,10 +13,12 @@ import { JwtService } from "@nestjs/jwt";
 
 import { UsersService } from "../users/users.service.js";
 import { RegisterDto } from "./dto/register.dto.js";
+import { Roles } from "../roles/roles.enum.js";
 
 interface TokenPayload {
   sub: number;
   email: string;
+  role: Roles;
 }
 
 @Injectable()
@@ -38,7 +40,7 @@ export class AuthService {
 
     const hashedPassword = await argon2.hash(password);
 
-    const user = this.usersService.create(email, hashedPassword);
+    const user = this.usersService.create(email, hashedPassword, Roles.ADMIN);
 
     return {
       message: "Registration successful",
@@ -57,14 +59,15 @@ export class AuthService {
       throw new UnauthorizedException("Invalid credentials");
     }
 
-    return this.generateTokens(user.id, user.email);
+    return this.generateTokens(user.id, user.email, user.password, user.role );
   }
 
   // GENERATE ACCESS AND REFRESH TOKENS
-  private async generateTokens(userId: number, email: string) {
+  private async generateTokens(userId: number, email: string, role: string, user: any) {
     const payload: TokenPayload = {
       sub: userId,
-      email,
+      email: user.email,
+      role: user.role
     };
 
     const accessToken = await this.jwtService.signAsync(payload, {
@@ -129,7 +132,7 @@ export class AuthService {
     }
 
     // Issue new tokens and invalidate the previous refresh token
-    return this.generateTokens(user.id, user.email);
+    return this.generateTokens(user.id, user.email, user.refreshTokenHash, user.role);
   }
 
   // LOGOUT

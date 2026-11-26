@@ -2,6 +2,7 @@
 
 import { Injectable } from "@nestjs/common";
 import { User } from "./users.interface.js";
+import { Roles } from "../roles/roles.enum.js";
 
 @Injectable()
 export class UsersService {
@@ -21,12 +22,16 @@ export class UsersService {
   }
 
 
-  create(email: string, hashedPassword: string): User {
+
+
+  create(email: string, hashedPassword: string, role: Roles): User {
     const user: User = {
       id: this.nextId++,
       email: email.toLowerCase(),
       password: hashedPassword,
+      
       refreshTokenHash: null,
+      role,
     };
 
     this.users.push(user);
