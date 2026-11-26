@@ -21,6 +21,13 @@ GET http://localhost:3001/api/events/1/sessions
 ### 5. Get session 2 belonging to event 1
 GET http://localhost:3001/api/events/1/sessions/2
 
+
+###7. update events
+PATCH http://localhost:3001/api/events
+Content-Type: application/json
+
+
+
 ### 6. Create a new event
 POST http://localhost:3001/api/events
 Content-Type: application/json

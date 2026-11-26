@@ -1,3 +1,5 @@
+
+
 import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
@@ -6,6 +8,8 @@ import { EventsModule } from './events/events.module.js';
 import { LoggerMiddleware } from './middleware/middleware.logger.js';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
+
+import { ConfigModule } from '@nestjs/config';
 
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -19,10 +23,16 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'campus-event-api',
+
+  
     }),
     EventsModule,
     UsersModule,
     AuthModule,
+
+    ConfigModule.forRoot({
+      isGlobal: true
+    })
   ],
   controllers: [AppController],
   providers: [AppService],

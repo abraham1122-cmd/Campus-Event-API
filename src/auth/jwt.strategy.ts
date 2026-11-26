@@ -10,16 +10,16 @@ import { ExtractJwt, Strategy } from "passport-jwt";
 export class JwtStrategy extends PassportStrategy(Strategy){
     constructor(){
 
-        const jwtSecret = process.env.JWT_SECRET;
+        const secret = process.env.JWT_SECRET;
 
-        if(!jwtSecret){
-            throw new Error ("Jwt process.env.jwt_secret doesnt exist");
+        if(!secret){
+            throw new Error ("JWT_SECRET doesnt exist");
         }
 
         super({
             jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
             ignoreExpiration: false,
-            secretOrKey: jwtSecret
+            secretOrKey: secret
 
         })
     }

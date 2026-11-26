@@ -41,4 +41,8 @@ export class CreateEventDto {
   @IsNotEmpty()
   organizerId!: string;
 
+    @IsString()
+  @IsNotEmpty()
+  sessions!: [];
+
 }
