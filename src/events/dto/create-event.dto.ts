@@ -36,5 +36,9 @@ export class CreateEventDto {
 
   @IsBoolean()
   isPublished!: boolean;
+  
+  @IsString()
+  @IsNotEmpty()
+  organizerId!: string;
 
 }

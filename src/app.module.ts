@@ -4,6 +4,8 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { EventsModule } from './events/events.module.js';
 import { LoggerMiddleware } from './middleware/middleware.logger.js';
+import { UsersModule } from './users/users.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -19,6 +21,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'campus-event-api',
     }),
     EventsModule,
+    UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

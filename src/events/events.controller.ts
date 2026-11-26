@@ -7,6 +7,8 @@ import {
   Param,
   Query,
   ParseIntPipe,
+  Patch,
+  Req
   
 } from '@nestjs/common';
 
@@ -18,6 +20,8 @@ import { roleGaurds } from '../auth/auth.guard.js';
 import { ApiKeyGuards } from '../api/api-key.guard.js';
 import { UseInterceptors } from '@nestjs/common';
 import { TimingInterceptor } from '../common/timing/timing.interceptor.js';
+import { UpdateEventsDto } from './dto/update-event.dto.js';
+import { AuthGuard } from '@nestjs/passport';
 
 
 
@@ -62,6 +66,21 @@ export class EventsController {
     return this.eventsService.findSessions(id);
   }
 
+  @Patch(":id")
+  @UseGuards(AuthGuard("jwt"))
+  updateEvent(
+    @Param("id", ParseIntPipe) id: number,
+    @Body() updateEventsDto: UpdateEventsDto,
+    @Req() req: any
+  ) {
+    return this.eventsService.update(
+      id,
+      updateEventsDto,
+      req.user
+    )
+  }
+  
+
   // GET /api/events/:id/sessions/:sessionId
   @Get(':id/sessions/:sessionId')
   findOneSession(
@@ -71,9 +90,9 @@ export class EventsController {
     return this.eventsService.findOneSession(id, sessionId);
   }
 
-  // POST /api/events
+  
   // @UseGuards(roleGaurds)
-  @UseGuards(ApiKeyGuards)
+  @UseGuards(roleGaurds, ApiKeyGuards)
   @Post()
   create(@Body() dto: CreateEventDto) {
     return this.eventsService.create(dto);

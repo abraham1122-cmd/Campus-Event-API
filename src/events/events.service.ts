@@ -5,6 +5,11 @@ import type { Event, Session } from './events.type.js';
 import type { CreateEventDto } from './dto/create-event.dto.js';
 import type { EventQueryDto } from './dto/event-query.dto.js';
 import { title } from 'process';
+import { ForbiddenException } from '@nestjs/common';
+import { UpdateEventsDto } from './dto/update-event.dto.js';
+import { Roles } from '../roles/roles.enum.js';
+import { UpdateSessionDto } from './dto/update-session.dto.js';
+
 
 @Injectable()
 export class EventsService {
@@ -19,6 +24,19 @@ export class EventsService {
       eventDate: "2026-12-15T09:00:00.000Z",
       category: 'community',
       isPublished: false,
+      organizerId: "101",
+
+        sessions: [
+      {
+        id: 3,
+        title: "Future of AI",
+        eventId: 5,
+        startAt: "10:30",
+        endAt: "11:30",
+        room: "computerroom111"
+      },
+    
+    ],
     },
     {
       id: 2,
@@ -29,6 +47,25 @@ export class EventsService {
       eventDate: '2026-12-12',
       category: 'Science and Technology',
       isPublished: true,
+        organizerId: "101",
+         sessions: [
+      {
+        id: 1,
+        title: "Introduction to Technology",
+        eventId: 2,
+        startAt: "09:00",
+        endAt: "10:00",
+        room: "engineering"
+      },
+      {
+        id: 2,
+        title: "Future of AI",
+        eventId: 3,
+        startAt: "10:30",
+        endAt: "11:30",
+        room: "software111"
+      },
+    ],
     },
     {
       id: 3,
@@ -39,6 +76,19 @@ export class EventsService {
       eventDate: '2026-11-12',
       category: 'Shopping',
       isPublished: true,
+        organizerId: "101",
+
+         sessions: [
+      {
+        id: 3,
+        title: "Future of AI",
+        eventId: 5,
+        startAt: "10:30",
+        endAt: "11:30",
+        room: "computerroom111"
+      },
+    
+    ],
     },
     {
       id: 4,
@@ -49,6 +99,19 @@ export class EventsService {
       eventDate: '2026-11-30',
       category: 'community',
       isPublished: false,
+        organizerId: "102",
+
+          sessions: [
+      {
+        id: 3,
+        title: "Future of AI",
+        eventId: 5,
+        startAt: "10:30",
+        endAt: "11:30",
+        room: "computerroom111"
+      },
+    
+    ],
     },
     {
       id: 5,
@@ -59,6 +122,19 @@ export class EventsService {
       eventDate: '2027-10-12',
       category: 'celebration',
       isPublished: true,
+        organizerId: "102",
+
+          sessions: [
+      {
+        id: 3,
+        title: "Future of AI",
+        eventId: 5,
+        startAt: "10:30",
+        endAt: "11:30",
+        room: "computerroom111"
+      },
+    
+    ],
     },
   ];
 
@@ -235,7 +311,9 @@ export class EventsService {
     eventDate: dto.eventDate,
     category: dto.category,
     location: dto.location,
-    isPublished: dto.isPublished
+    isPublished: dto.isPublished,
+    organizerId: dto.organizerId,
+    sessions: dto.sessions
 
   };
 
@@ -243,4 +321,63 @@ export class EventsService {
 
   return newEvent;
 }
+
+
+
+
+update(id: number, updateEventsDto: UpdateEventsDto, user: any){
+
+  const event = this.events.find((event) => event.id === id );
+
+  if(!event){
+    throw new NotFoundException("Event not found");
+  }
+
+
+  if(
+    user.role !== "Admin" &&
+    event.organizerId !== user.userId
+  ){
+    throw new ForbiddenException("This is forbidden for unauthorized user")
+  }
+
+Object.assign(event, updateEventsDto);
+return event;
+
+}
+
+
+
+updateSession(id: number, sessionId: number, updateSessionDto: UpdateSessionDto, user: any){
+
+  const event = this.events.find((event) => event.id === id);
+
+  if(!event){
+    throw new NotFoundException("event nof found");
+
+  }
+
+
+   if (
+    user.role !== Roles.ADMIN &&
+    (user.role ! == Roles.ORGANIZER) ||
+    user.organizerId !== user.userId
+
+   ){
+    throw new ForbiddenException("you are not allowed to this function")
+   }
+
+   const session = event.sessions.find((session)=> 
+
+    session.id === sessionId
+  
+  )
+
+
+}
+
+ 
+
+
+
 }
