@@ -373,6 +373,15 @@ updateSession(id: number, sessionId: number, updateSessionDto: UpdateSessionDto,
   
   )
 
+  if (!session){
+    throw new NotFoundException("Session not found");
+  }
+
+  Object.assign(session, updateSessionDto)
+
+  return session;
+
+
 
 }
 

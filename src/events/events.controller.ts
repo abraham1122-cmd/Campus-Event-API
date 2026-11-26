@@ -22,6 +22,7 @@ import { UseInterceptors } from '@nestjs/common';
 import { TimingInterceptor } from '../common/timing/timing.interceptor.js';
 import { UpdateEventsDto } from './dto/update-event.dto.js';
 import { AuthGuard } from '@nestjs/passport';
+import { UpdateSessionDto } from './dto/update-session.dto.js';
 
 
 
@@ -76,6 +77,22 @@ export class EventsController {
     return this.eventsService.update(
       id,
       updateEventsDto,
+      req.user
+    )
+  }
+
+  @Patch(":id/session/:sessionId")
+  @UseGuards(AuthGuard("jwt"))
+  updateSession(
+    @Param("id", ParseIntPipe) id: number,
+    @Param("session", ParseIntPipe) sessionId: number,
+    @Body() updateSessionDto: UpdateSessionDto,
+    @Req() req: any
+  ){
+    return this.eventsService.updateSession(
+      id,
+      sessionId,
+      updateSessionDto,
       req.user
     )
   }
