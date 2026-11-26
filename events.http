@@ -27,6 +27,25 @@ PATCH http://localhost:3001/api/events
 Content-Type: application/json
 
 
+###8. register
+POST http://localhost:3001/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "backend@gmail.com",
+  "password": "backend1234"
+}
+
+###9. login
+POST http://localhost:3001/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "backen@gmail.com",
+  "password": "backend1234"
+}
+
+
 
 ### 6. Create a new event
 POST http://localhost:3001/api/events
