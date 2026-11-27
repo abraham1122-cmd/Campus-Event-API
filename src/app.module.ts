@@ -10,6 +10,8 @@ import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 
 import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
+import { JwtAuthGuard } from './auth/guards/jwt-auth.guards.js';
 
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -35,7 +37,18 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     })
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+
+     {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard
+     },
+    
+   AppService
+  
+  ],
+
+
 })
 export class AppModule implements NestModule {
 

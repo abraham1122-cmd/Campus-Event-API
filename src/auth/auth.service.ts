@@ -65,22 +65,25 @@ export class AuthService {
   // GENERATE ACCESS AND REFRESH TOKENS
   private async generateTokens(userId: number, email: string, role: string, user: any) {
     const payload: TokenPayload = {
-      sub: userId,
+      sub: user.id,
       email: user.email,
       role: user.role
     };
 
     const accessToken = await this.jwtService.signAsync(payload, {
       secret:
-        process.env.JWT_SECRET || "development-access-secret-change-me",
+        process.env.JWT_SECRET,
+        //  "development-access-secret-change-me",
       expiresIn: "15m",
       algorithm: "HS256"
     });
 
     const refreshToken = await this.jwtService.signAsync(payload, {
+
+      
       secret:
-        process.env.JWT_REFRESH_SECRET ||
-        "development-refresh-secret-change-me",
+        process.env.JWT_REFRESH_SECRET,
+        // "development-refresh-secret-change-me",
       expiresIn: "7d",
       algorithm: "HS256"
     });
@@ -92,6 +95,8 @@ export class AuthService {
       userId,
       hashedRefreshToken,
     );
+
+  
 
     return {
       access_token: accessToken,
@@ -108,8 +113,8 @@ export class AuthService {
         refreshToken,
         {
           secret:
-            process.env.JWT_REFRESH_SECRET ||
-            "development-refresh-secret-change-me",
+            process.env.JWT_REFRESH_SECRET 
+            // "development-refresh-secret-change-me",
         },
       );
     } catch {
@@ -144,8 +149,8 @@ export class AuthService {
         refreshToken,
         {
           secret:
-            process.env.JWT_REFRESH_SECRET ||
-            "development-refresh-secret-change-me",
+            process.env.JWT_REFRESH_SECRET 
+            // "development-refresh-secret-change-me",
         },
       );
     } catch {

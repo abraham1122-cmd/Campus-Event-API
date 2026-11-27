@@ -16,6 +16,7 @@ import { RegisterDto } from "./dto/register.dto.js";
 import { LoginDto } from "./dto/login.dto.js";
 import { JwtAuthGuard } from "./guards/jwt-auth.guards.js";
 import { RefreshTokenDto } from "./dto/refresh-token.dto.js";
+import { Public } from "./decorators/public.decorator.js";
 
 interface AuthenticatedRequest extends Request {
   user: {
@@ -28,11 +29,15 @@ interface AuthenticatedRequest extends Request {
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+
+  @Public()
   @Post("register")
   register(@Body() registerDto: RegisterDto) {
     return this.authService.register(registerDto);
   }
 
+
+  @Public()
   @Post("login")
   login(@Body() loginDto: LoginDto) {
     return this.authService.login(
@@ -46,6 +51,13 @@ export class AuthController {
   getProfile(@Req() req: AuthenticatedRequest) {
     return req.user;
   }
+
+   @Public()
+  @Post("refresh")
+  refresh(@Body() refreshTokenDto: RefreshTokenDto){
+    return this.authService.refreshTokens(refreshTokenDto.refreshToken);
+  }
+
 
 
   @Post("logout")
