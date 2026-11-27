@@ -18,6 +18,9 @@ import { JwtAuthGuard } from "./guards/jwt-auth.guards.js";
 import { RefreshTokenDto } from "./dto/refresh-token.dto.js";
 import { Public } from "./decorators/public.decorator.js";
 
+import { ApiBearerAuth } from "@nestjs/swagger";
+
+
 interface AuthenticatedRequest extends Request {
   user: {
     userId: number;
@@ -25,6 +28,8 @@ interface AuthenticatedRequest extends Request {
   };
 }
 
+
+@ApiBearerAuth()
 @Controller("auth")
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
@@ -57,7 +62,6 @@ export class AuthController {
   refresh(@Body() refreshTokenDto: RefreshTokenDto){
     return this.authService.refreshTokens(refreshTokenDto.refreshToken);
   }
-
 
 
   @Post("logout")

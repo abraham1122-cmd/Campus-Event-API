@@ -1,3 +1,8 @@
+
+
+
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+
 import { NestFactory } from '@nestjs/core';
 import { AppModule, ObserveInstrument } from './app.module.js';
 
@@ -10,9 +15,6 @@ async function bootstrap() {
   });
 
    
-
-
-
    app.setGlobalPrefix("api");
 
    app.enableCors({
@@ -27,6 +29,22 @@ async function bootstrap() {
       transform: true
     })
    )
+
+
+
+   const config = new DocumentBuilder()
+  .setTitle('Campus Event API')
+  .setDescription('Campus Event API documentation')
+  .setVersion('1.0')
+  .addBearerAuth()
+  .build();
+
+    const document = SwaggerModule.createDocument(app, config);
+
+    SwaggerModule.setup('api/docs', app, document);
+
+
+
    
    const port = process.env.PORT ?? 3001;
 
