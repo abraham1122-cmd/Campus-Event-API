@@ -3,6 +3,7 @@
 import { Injectable } from "@nestjs/common";
 import { User } from "./users.interface.js";
 import { Roles } from "../roles/roles.enum.js";
+import { use } from "passport";
 
 @Injectable()
 export class UsersService {
@@ -43,11 +44,16 @@ export class UsersService {
   updateRefreshTokenHash(
     userId: number,
     hashedRefreshToken: string | null,
-  ): void {
+  ) {
     const user = this.findById(userId);
 
     if (user) {
       user.refreshTokenHash = hashedRefreshToken;
     }
+
+    console.log("stored refresh token:", user?.refreshTokenHash)
+
+    return user;
   }
+  
 }

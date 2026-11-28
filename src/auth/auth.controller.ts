@@ -51,13 +51,13 @@ export class AuthController {
     );
   }
 
-  @UseGuards(JwtAuthGuard)
+  // @UseGuards(JwtAuthGuard)
   @Get("profile")
-  getProfile(@Req() req: AuthenticatedRequest) {
+  getProfile(@Req() req: any) {
     return req.user;
   }
 
-   @Public()
+  @Public()
   @Post("refresh")
   refresh(@Body() refreshTokenDto: RefreshTokenDto){
     return this.authService.refreshTokens(refreshTokenDto.refreshToken);

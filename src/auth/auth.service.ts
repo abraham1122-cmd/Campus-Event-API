@@ -59,11 +59,13 @@ export class AuthService {
       throw new UnauthorizedException("Invalid credentials");
     }
 
-    return this.generateTokens(user.id, user.email, user.password, user.role );
+    return this.generateTokens(user);
   }
 
+  // user.email, user.password, user.role
+
   // GENERATE ACCESS AND REFRESH TOKENS
-  private async generateTokens(userId: number, email: string, role: string, user: any) {
+  private async generateTokens(user: any) {
     const payload: TokenPayload = {
       sub: user.id,
       email: user.email,
@@ -72,7 +74,7 @@ export class AuthService {
 
     const accessToken = await this.jwtService.signAsync(payload, {
       secret:
-        process.env.JWT_SECRET,
+        process.env.JWT_ACCESS_SECRET,
         //  "development-access-secret-change-me",
       expiresIn: "15m",
       algorithm: "HS256"
@@ -92,7 +94,7 @@ export class AuthService {
     const hashedRefreshToken = await argon2.hash(refreshToken);
 
     this.usersService.updateRefreshTokenHash(
-      userId,
+      user.id,
       hashedRefreshToken,
     );
 
@@ -137,8 +139,11 @@ export class AuthService {
     }
 
     // Issue new tokens and invalidate the previous refresh token
-    return this.generateTokens(user.id, user.email, user.refreshTokenHash, user.role);
+    return this.generateTokens(user);
   }
+
+  // user.email, user.refreshTokenHash, user.role
+
 
   // LOGOUT
   async logout(refreshToken: string) {

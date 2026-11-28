@@ -142,3 +142,37 @@ Content-Length: 198
 ETag: W/"c6-P5Gdw4ep9P81TYgeMYGB0w3gXHU"
 Date: Fri, 13 Nov 2026 13:04:00 GMT
 Connection: close
+
+
+
+//////////
+how token works
+ 1 user register
+ 2 user login (email+ password..)
+ 3 refresh and access token generated
+ 4 refresh token which last long or usually 7 days and used to refresh
+ access token since its short period token
+ 5 access token short period token usually 15 minutes and keep us to use/be authorized to use protected route
+ 6 logout.  is protected and helps us lets just hashed refresh token become useless after logout. and no longer work.
+
+
+ /////
+ CONFIGURE JWT SECRET
+
+ 1 create environment variable file to the root of project
+ 2 create two different secret for jwt access secret and refresh secret
+ inside .env file
+ 3 install @nestjs/config to support nextjs configure inside project file
+ 4 register or configure it inside app.modules
+ 5 use the secret we created inside auth service to to verify token
+ 6 check the .env file inside gitignore not to push it to github since its 
+ sensetive information
+
+ //////////
+ LOGOUT LIMITATION
+
+ One of logout limitation is since the access token valid for 15 minutes it does 
+ not invalidate immidiately once the access token issued. for example if the user 
+ refresh access token on 6:10 and logout on 6:15 the access token last for 10 minutes 
+ active even if the user is logedout.
+

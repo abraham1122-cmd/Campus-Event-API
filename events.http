@@ -34,6 +34,7 @@ Content-Type: application/json
 {
   "email": "backend@gmail.com",
   "password": "backend1234"
+  
 }
 
 ###9. login
@@ -46,6 +47,31 @@ Content-Type: application/json
 }
 
 
+####10. profile/me
+GET http://localhost:3001/api/auth/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYmFja2VuZEBnbWFpbC5jb20iLCJyb2xlIjoiQWRtaW4iLCJpYXQiOjE3OTU4OTg5NDMsImV4cCI6MTc5NTg5OTg0M30.Y2RavzJJ0dO4Uh798QGBTsgLe58VjYTJyBILZFRDhKY
+
+
+###11. refreshtoken
+
+POST http://localhost:3001/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYmFja2VuZEBnbWFpbC5jb20iLCJyb2xlIjoiQWRtaW4iLCJpYXQiOjE3OTU4OTkxNTYsImV4cCI6MTc5NjUwMzk1Nn0.Hd4EmxhMTbO-2HaARmfatl-ccmBnQYWhthelLMi11uw"
+}
+
+
+###12. logout
+
+POST http://localhost:3001/api/auth/logout
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYmFja2VuZEBnbWFpbC5jb20iLCJyb2xlIjoiQWRtaW4iLCJpYXQiOjE3OTU4OTk5MzUsImV4cCI6MTc5NTkwMDgzNX0.KImdS4wL9Dw6sey8LwW2njIIhUwFJSPv_IpL108lSLE
+
+{
+
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiYmFja2VuZEBnbWFpbC5jb20iLCJyb2xlIjoiQWRtaW4iLCJpYXQiOjE3OTU4OTk5MzUsImV4cCI6MTc5NjUwNDczNX0.90MeWNrNXXqbwNhiBKqBvCDj0cFMKNKfTJvvxzZIK1c"
+}
 
 ### 6. Create a new event
 POST http://localhost:3001/api/events
