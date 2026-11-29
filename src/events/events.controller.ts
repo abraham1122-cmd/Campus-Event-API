@@ -16,13 +16,16 @@ import { EventsService } from './events.service.js';
 import { CreateEventDto } from './dto/create-event.dto.js';
 import { EventQueryDto } from './dto/event-query.dto.js';
 import { UseGuards } from '@nestjs/common';
-import { roleGaurds } from '../auth/auth.guard.js';
+
+import { RolesGuard } from '../roles/roles.guards.js';
 import { ApiKeyGuards } from '../api/api-key.guard.js';
 import { UseInterceptors } from '@nestjs/common';
 import { TimingInterceptor } from '../common/timing/timing.interceptor.js';
 import { UpdateEventsDto } from './dto/update-event.dto.js';
 import { AuthGuard } from '@nestjs/passport';
 import { UpdateSessionDto } from './dto/update-session.dto.js';
+import { Role } from '../auth/decorators/roles.decorators.js';
+import { Roles } from '../roles/roles.enum.js';
 
 
 
@@ -67,8 +70,11 @@ export class EventsController {
     return this.eventsService.findSessions(id);
   }
 
+
+  
   @Patch(":id")
-  @UseGuards(AuthGuard("jwt"))
+  @UseGuards(AuthGuard("jwt"), RolesGuard)
+  @Role(Roles.ADMIN, Roles.ORGANIZER)
   updateEvent(
     @Param("id", ParseIntPipe) id: number,
     @Body() updateEventsDto: UpdateEventsDto,
@@ -109,7 +115,7 @@ export class EventsController {
 
   
   // @UseGuards(roleGaurds)
-  @UseGuards(roleGaurds, ApiKeyGuards)
+  @UseGuards(RolesGuard, ApiKeyGuards)
   @Post()
   create(@Body() dto: CreateEventDto) {
     return this.eventsService.create(dto);

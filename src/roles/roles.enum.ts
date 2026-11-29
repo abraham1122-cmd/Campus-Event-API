@@ -2,11 +2,11 @@
 
 
 
-export const ROLES_KEY = "roles";
+
 
 export enum Roles {
 
-    ADMIN = "Admin",
+    ADMIN = "admin",
     ORGANIZER = "organizer",
     USER = "user"
 }

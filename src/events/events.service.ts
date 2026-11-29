@@ -237,7 +237,7 @@ export class EventsService {
 
     const items = sortedEvents.slice(start, end);
 
-    // return items;
+   
     return {
       items,
       total: sortedEvents.length,
