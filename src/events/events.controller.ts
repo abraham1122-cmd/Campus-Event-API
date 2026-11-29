@@ -88,7 +88,8 @@ export class EventsController {
   }
 
   @Patch(":id/session/:sessionId")
-  @UseGuards(AuthGuard("jwt"))
+  @UseGuards(AuthGuard("jwt"), RolesGuard)
+  @Role(Roles.ADMIN, Roles.ORGANIZER)
   updateSession(
     @Param("id", ParseIntPipe) id: number,
     @Param("session", ParseIntPipe) sessionId: number,

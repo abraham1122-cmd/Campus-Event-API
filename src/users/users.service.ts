@@ -13,7 +13,7 @@ export class UsersService {
       id: 1,
       email: "admin@gmail.com",
       // password: "admin1234",
-      password: "$argon2id$v=19$m=65536,t=3,p=4$TrJcUbyUnj42kkXTkMVTtw$WRoDMO1UilM16Vm4pV7IWeFO5dQPbriAnuIsqRwukS0",
+      password: "$argon2id$v=19$m=65536,t=3,p=4$BxQsHYFtJPcopJdnV/yRvQ$cFSHLAB65Vcf2IW75+m2rI0z+dXpF6ySeOJI+V9T+lI",
       role: Roles.ADMIN,
       refreshTokenHash: null
 
@@ -21,10 +21,10 @@ export class UsersService {
 
 
       {
-      id: 2,
+      id: 1,
       email: "organizer@gmail.com",
       // password: "organizer1234",
-      password: " $argon2id$v=19$m=65536,t=3,p=4$BPw8uClvEK4DKPU6bp1fCg$OlUAlWo9gMg5y2MC0BZAD+v08+hB++qYzDOJ44sZmwk",
+      password: "$argon2id$v=19$m=65536,t=3,p=4$Me8/UjCbsJvCxl70PolcrA$xhZoFHqt0hQjteiEFh3GfUGp4EazsaBPCnRNBLZ7LvU",
       role: Roles.ORGANIZER,
       refreshTokenHash: null
 
@@ -36,8 +36,9 @@ export class UsersService {
       id: 3,
       email: "user@gmail.com",
       // password: "user1234",
-      password: "$argon2id$v=19$m=65536,t=3,p=4$jZcVTS28/uRU/qh6XLhXJA$EDFCSJEniD2+ingkitX8AxSjKWcrkzQPQBkbsGr7ALQ",
-      
+      password: "$argon2id$v=19$m=65536,t=3,p=4$WS+DW7r3Y9+e9KDX8y9GeA$3IR6kdbbZUbvgm/iZf5KwXZ+4dULKTw8kTWbX5Mq0iY",
+
+
       role: Roles.USER,
       refreshTokenHash: null
 

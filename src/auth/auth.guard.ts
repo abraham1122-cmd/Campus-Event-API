@@ -23,7 +23,7 @@ export class roleGaurds implements CanActivate{
         request.user ["user"] = {
             id: 1,
             email: "abraham@gmail.com",
-            role: "Admin"
+            role: "admin"
         }
 
         console.log("Auth Gard Excuted");

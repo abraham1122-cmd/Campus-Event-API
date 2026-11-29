@@ -1,5 +1,78 @@
 
 
+@baseUrl = http://localhost:3001/api
+
+
+### Token variables
+@adminToken = {{adminlogin.response.body.access_token}}
+@organizerToken = {{organizerlogin.response.body.access_token}}
+@userToken = {{userlogin.response.body.access_token}}
+
+
+
+###. adminlogin
+# @name adminlogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@gmail.com",
+  "password": "admin1234"
+}
+
+
+
+
+###. organizerlogin
+
+# @name organizerlogin
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "organizer@gmail.com",
+  "password": "organizer1234"
+}
+
+###. userlogin
+
+# @name userlogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@gmail.com",
+  "password": "user1234"
+}
+
+
+
+### organizer patch
+
+PATCH {{baseUrl}}/events/1
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "title": "welcome to home"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### 1. Get all events
 
 GET http://localhost:3001/api/events

@@ -24,7 +24,7 @@ export class EventsService {
       eventDate: "2026-12-15T09:00:00.000Z",
       category: 'community',
       isPublished: false,
-      organizerId: "101",
+      organizerId: "1",
 
         sessions: [
       {
@@ -99,7 +99,7 @@ export class EventsService {
       eventDate: '2026-11-30',
       category: 'community',
       isPublished: false,
-        organizerId: "102",
+        organizerId: "1",
 
           sessions: [
       {
@@ -334,9 +334,35 @@ update(id: number, updateEventsDto: UpdateEventsDto, user: any){
   }
 
 
+
+
+
+// console.log("User ID:", user.userId);
+// console.log("User role:", user.role);
+// console.log("Event ID:", event.id);
+// console.log("Organizer ID:", event.organizerId);
+
+// console.log(
+//   "IDs match:",
+//   event.organizerId === user.userId
+// );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   if(
-    user.role !== "Admin" &&
-    event.organizerId !== user.userId
+    user.role !== "admin" &&
+    Number(event.organizerId) !== Number(user.userId)
   ){
     throw new ForbiddenException("This is forbidden for unauthorized user")
   }
