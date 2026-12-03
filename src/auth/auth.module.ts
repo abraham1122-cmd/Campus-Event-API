@@ -24,7 +24,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config'
         signOptions: { 
           
 
-          expiresIn: configService.getOrThrow<JwtSignOptions['expiresIn']>('JWT_EXPIRES_IN')
+          expiresIn: configService.getOrThrow<JwtSignOptions['expiresIn']>('JWT_ACCESS_EXPIRES')
          }
       })
     }),
