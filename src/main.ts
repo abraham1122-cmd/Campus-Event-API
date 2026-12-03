@@ -8,17 +8,34 @@ import { AppModule, ObserveInstrument } from './app.module.js';
 
 import { ValidationPipe } from '@nestjs/common';
 
+import helmet from 'helmet';
+import { GlobalExceptionFilter } from './common/filter/global-exceptions.filter.js';
+import { TimingInterceptor } from './common/timing/timing.interceptor.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
 
+  app.use(helmet());
+
+  app.useGlobalFilters(
+    new GlobalExceptionFilter()
+    
+  )
+
+  app.useGlobalInterceptors(
+    new TimingInterceptor()
+  )
+
    
    app.setGlobalPrefix("api");
 
    app.enableCors({
-    origin: 'http://localhost:3000',
+    origin: ['http://localhost:3000'],
+
+    Credentials: true
+    
   });
 
    app.useGlobalPipes(

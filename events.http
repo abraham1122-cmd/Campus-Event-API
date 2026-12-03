@@ -51,7 +51,7 @@ Content-Type: application/json
 ### organizer patch
 
 PATCH {{baseUrl}}/events/1
-Authorization: Bearer {{organizerToken}}
+Authorization: Bearer {{adminToken}}
 Content-Type: application/json
 
 {

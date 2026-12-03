@@ -5,6 +5,7 @@ import {
   Injectable,
   NestMiddleware,
 } from '@nestjs/common';
+import { randomUUID } from 'crypto';
 
 import {
   Request,
@@ -20,10 +21,20 @@ export class LoggerMiddleware implements NestMiddleware {
     res: Response,
     next: NextFunction,
   ) {
+
+  const requestId = randomUUID();
+
+  (req as any).requestId = requestId;
+
+  res.setHeader('x-request-id', requestId);
+
+  
+  
     console.log(
       `${req.method} ${req.url} - ${new Date().toISOString()}`,
     );
 
     next();
+  
   }
 }

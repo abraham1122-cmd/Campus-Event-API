@@ -349,17 +349,6 @@ update(id: number, updateEventsDto: UpdateEventsDto, user: any){
 
 
 
-
-
-
-
-
-
-
-
-
-
-
   if(
     user.role !== "admin" &&
     Number(event.organizerId) !== Number(user.userId)
