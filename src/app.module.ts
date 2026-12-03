@@ -17,6 +17,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { MailModule } from './mail/mail.module.js';
 import { UploadsModule } from './uploads/uploads.module.js';
 import { TasksModule } from './tasks/tasks.module.js';
+import { RequestIdMiddleware } from './middleware/request-id.middleware.js'
 
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -77,7 +78,7 @@ export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
 
     consumer
-    .apply(LoggerMiddleware)
+    .apply(LoggerMiddleware, RequestIdMiddleware)
     .forRoutes("*")
     
   }
