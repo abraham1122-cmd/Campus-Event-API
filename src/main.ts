@@ -12,10 +12,16 @@ import helmet from 'helmet';
 import { GlobalExceptionFilter } from './common/filter/global-exceptions.filter.js';
 import { TimingInterceptor } from './common/timing/timing.interceptor.js';
 
+import { ConfigService } from '@nestjs/config';
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
+
+  const configService = app.get(ConfigService);
+  const Port = configService.get<number>('PORT', 3001)
+  await app.listen(Port);
 
   app.use(helmet());
 
@@ -63,8 +69,8 @@ async function bootstrap() {
 
 
    
-   const port = process.env.PORT ?? 3001;
+  //  const port = process.env.PORT ?? 3001;
 
-  await app.listen(port);
+  // await app.listen(port);
 }
 await bootstrap();
