@@ -7,7 +7,8 @@ import {
   IsNotEmpty,
   // IsDateString,
   IsBoolean,
-  IsUrl
+  IsUrl,
+  IsOptional
 } from 'class-validator';
 
 export class CreateEventDto {
@@ -44,5 +45,9 @@ export class CreateEventDto {
     @IsString()
   @IsNotEmpty()
   sessions!: [];
+
+  @IsOptional()
+  @IsString()
+  posterUrl?: string;
 
 }

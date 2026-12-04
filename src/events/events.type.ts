@@ -3,6 +3,7 @@
 export type Event = {
 
     id: number;
+    posterUrl?: string;
     title: string;
     image: string;
     description: string;
