@@ -52,6 +52,15 @@ export class EventPolicy {
      
     }
 
+    canManage(user: any, event: any): boolean{
+        if(user.role === 'ADMIN') return true;
+
+        if(user.role === 'ORGANIZER'
+            && event.organizerId === user.id) return true;
+        
+            return false;
+    }
+
 
 
 

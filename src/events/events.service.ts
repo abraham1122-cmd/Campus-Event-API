@@ -333,7 +333,7 @@ update(id: number, updateEventsDto: UpdateEventsDto, user: any){
 
   const event = this.events.find((event) => event.id === id );
 
-  if(!event){
+  if(!event || !this.eventPolicy.canManage(user, event)){
     throw new NotFoundException("Event not found");
   }
 
@@ -342,18 +342,6 @@ update(id: number, updateEventsDto: UpdateEventsDto, user: any){
     throw new ForbiddenException("You are not allowed to update this event");
   }
 
-
-
-
-// console.log("User ID:", user.userId);
-// console.log("User role:", user.role);
-// console.log("Event ID:", event.id);
-// console.log("Organizer ID:", event.organizerId);
-
-// console.log(
-//   "IDs match:",
-//   event.organizerId === user.userId
-// );
 
 
 
