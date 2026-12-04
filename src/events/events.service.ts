@@ -310,6 +310,7 @@ export class EventsService {
     ...dto,
     id: newId,
     title: dto.title,
+    posterUrl: dto.posterUrl,
     image: dto.image,
     description: dto.description,
     eventDate: dto.eventDate,
