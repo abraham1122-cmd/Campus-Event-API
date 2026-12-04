@@ -49,8 +49,7 @@ export class EventPolicy {
         return(user.role === 'ADMIN' || user.role === 'ORGANIZER'
              && event.organizerId === user.id)
             
-  
-        
+     
     }
 
 

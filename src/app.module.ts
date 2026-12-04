@@ -18,6 +18,7 @@ import { MailModule } from './mail/mail.module.js';
 import { UploadsModule } from './uploads/uploads.module.js';
 import { TasksModule } from './tasks/tasks.module.js';
 import { RequestIdMiddleware } from './middleware/request-id.middleware.js'
+import { EventPolicy } from "./events/policies/event.policy.js";
 
 
 
@@ -68,7 +69,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       useClass: JwtAuthGuard
      },
     
-   AppService
+   AppService,
+   EventPolicy
   
   ],
 

@@ -4,15 +4,19 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Event, Session } from './events.type.js';
 import type { CreateEventDto } from './dto/create-event.dto.js';
 import type { EventQueryDto } from './dto/event-query.dto.js';
-import { title } from 'process';
+
 import { ForbiddenException } from '@nestjs/common';
 import { UpdateEventsDto } from './dto/update-event.dto.js';
 import { Roles } from '../roles/roles.enum.js';
 import { UpdateSessionDto } from './dto/update-session.dto.js';
 
+import { EventPolicy } from './policies/event.policy.js';
+
 
 @Injectable()
 export class EventsService {
+
+  constructor(private readonly eventPolicy: EventPolicy) {}
 
   private events: Event[] = [
     {
@@ -333,6 +337,10 @@ update(id: number, updateEventsDto: UpdateEventsDto, user: any){
     throw new NotFoundException("Event not found");
   }
 
+
+  if(!this.eventPolicy.canUpdate(user, event)){
+    throw new ForbiddenException("You are not allowed to update this event");
+  }
 
 
 
