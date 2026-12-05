@@ -74,6 +74,47 @@ export class MailService {
     });
   }
 
+
+
+
+async sendEventUpdated(
+  organizerEmail: string,
+  eventTitle: string,
+): Promise<void> {
+
+  // Escape event title before inserting into HTML
+  const safeTitle = eventTitle.replace(/[&<>"']/g, (char) => {
+    const entities: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    };
+
+    return entities[char];
+  });
+
+  await this.transporter.sendMail({
+    from: this.configService.get<string>('SMTP_USER'),
+    to: organizerEmail,
+    subject: 'Your event has been updated',
+
+    text: `Your event "${eventTitle}" has been updated by an administrator.`,
+
+    html: `
+      <h2>Event Update Notification</h2>
+
+      <p>
+        Your event <strong>${safeTitle}</strong>
+        has been updated by an administrator.
+      </p>
+    `,
+  });
+}
+
+
+
   // Public method
   async sendWelcomeEmail(to: string, name: string) {
     const safeName = this.escapeHtml(name);
@@ -82,7 +123,6 @@ export class MailService {
 
     const text = `
 Hello ${name},
-
 Welcome to Campus Event!
 We are happy to have you with us.
 `;

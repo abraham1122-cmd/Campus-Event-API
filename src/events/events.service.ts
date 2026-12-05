@@ -12,12 +12,18 @@ import { UpdateSessionDto } from './dto/update-session.dto.js';
 
 import { EventPolicy } from './policies/event.policy.js';
 import { unlink } from 'fs/promises';
+import { MailService } from '../mail/mail.service.js';
+import { UsersService } from '../users/users.service.js';
+import { Logger} from '@nestjs/common';
 
 
 @Injectable()
 export class EventsService {
 
-  constructor(private readonly eventPolicy: EventPolicy) {}
+  constructor(private readonly eventPolicy: EventPolicy,
+    private readonly mailService: MailService,
+    private readonly usersService: UsersService
+  ) {}
 
   private events: Event[] = [
     {
