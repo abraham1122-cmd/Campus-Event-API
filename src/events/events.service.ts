@@ -448,6 +448,11 @@ updateSession(id: number, sessionId: number, updateSessionDto: UpdateSessionDto,
     throw new NotFoundException("Session not found");
   }
 
+
+  if(!this.eventPolicy.canManage(user, event)){
+    return new ForbiddenException("You are not allowed to manage this event!")
+  }
+
   Object.assign(session, updateSessionDto)
 
   return session;
@@ -455,8 +460,6 @@ updateSession(id: number, sessionId: number, updateSessionDto: UpdateSessionDto,
 
 
 }
-
-
 
 
 
