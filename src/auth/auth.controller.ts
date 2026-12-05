@@ -19,6 +19,7 @@ import { RefreshTokenDto } from "./dto/refresh-token.dto.js";
 import { Public } from "./decorators/public.decorator.js";
 
 import { ApiBearerAuth } from "@nestjs/swagger";
+import { Throttle } from "@nestjs/throttler";
 
 
 interface AuthenticatedRequest extends Request {
@@ -42,7 +43,14 @@ export class AuthController {
   }
 
 
+
   @Public()
+  @Throttle({
+    default: {
+      limit: 5,
+      ttl: 60000,
+    }
+  })
   @Post("login")
   login(@Body() loginDto: LoginDto) {
     return this.authService.login(
