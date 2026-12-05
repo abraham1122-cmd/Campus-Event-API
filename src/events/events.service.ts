@@ -11,6 +11,7 @@ import { Roles } from '../roles/roles.enum.js';
 import { UpdateSessionDto } from './dto/update-session.dto.js';
 
 import { EventPolicy } from './policies/event.policy.js';
+import { unlink } from 'fs/promises';
 
 
 @Injectable()
@@ -397,8 +398,50 @@ updateSession(id: number, sessionId: number, updateSessionDto: UpdateSessionDto,
 
 }
 
+
+
+
+
+
+
+
+
+async uploadPoster(
+  eventId: number,
+  file: Express.Multer.File,
+  user: Roles,
+) {
+  try {
+    // 1. Find event
+    const event = this.events.find(
+      (event) => event.id === eventId,
+    );
+
+    if (!event) {
+      throw new NotFoundException('Event not found');
+    }
+
+    // 2. Check authorization
+    if (!this.eventPolicy.canManage(user, event)) {
+      throw new NotFoundException('Event not found');
+    }
+
+    // 3. Save generated filename
+    event.posterUrl = file.filename;
+
+    // 4. Return required response
+    return {
+      eventId: event.id,
+      posterUrl: event.posterUrl,
+    };
+
+  } catch (error) {
+    // 5. Delete uploaded file if operation fails
+    await unlink(file.path).catch(() => undefined);
+
+    throw error;
+  }
+}
+
  
-
-
-
 }

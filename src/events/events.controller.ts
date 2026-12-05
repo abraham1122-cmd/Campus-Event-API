@@ -7,6 +7,8 @@ import {
   Param,
   Query,
   ParseIntPipe,
+  UploadedFile,
+
   Patch,
   Req
   
@@ -26,6 +28,11 @@ import { AuthGuard } from '@nestjs/passport';
 import { UpdateSessionDto } from './dto/update-session.dto.js';
 import { Role } from '../auth/decorators/roles.decorators.js';
 import { Roles } from '../roles/roles.enum.js';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { uploadStorage } from '../uploads/uploads.config.js'
+import { BadRequestException } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guards.js';
+
 
 
 
@@ -78,7 +85,7 @@ export class EventsController {
   updateEvent(
     @Param("id", ParseIntPipe) id: number,
     @Body() updateEventsDto: UpdateEventsDto,
-    @Req() req: any
+    @Req() req: Request & { user: { id: number; email: string; role: Roles }}
   ) {
     return this.eventsService.update(
       id,
@@ -94,7 +101,7 @@ export class EventsController {
     @Param("id", ParseIntPipe) id: number,
     @Param("session", ParseIntPipe) sessionId: number,
     @Body() updateSessionDto: UpdateSessionDto,
-    @Req() req: any
+    @Req() req: Request & { user: { id: number; email: string; role: Roles }}
   ){
     return this.eventsService.updateSession(
       id,
@@ -131,4 +138,53 @@ export class EventsController {
 //   return this.eventsService.create(dto);
 // }
 
+
+@Post(':id/poster')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Role(Roles.ADMIN, Roles.ORGANIZER)
+@UseInterceptors(
+  FileInterceptor('file', {
+    storage: uploadStorage,
+
+    limits: {
+      fileSize: 5 * 1024 * 1024,
+      files: 1,
+    },
+
+    fileFilter: (req, file, callback) => {
+      const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+      ];
+
+      if (!allowedTypes.includes(file.mimetype)) {
+        return callback(
+          new BadRequestException(
+            'Only JPEG and PNG images are allowed',
+          ),
+          false,
+        );
+      }
+
+      callback(null, true);
+    },
+  }),
+)
+uploadPoster(
+  @Param('id', ParseIntPipe) id: number,
+  @UploadedFile() file: Express.Multer.File,
+  @Req() req: Request & { user: { id: number; email: string; role: Roles } },
+) {
+  if (!file) {
+    throw new BadRequestException('Poster file is required');
+  }
+
+  return this.eventsService.uploadPoster(
+    id,
+    file,
+    req.user.role
+  );
 }
+
+}
+
