@@ -10,7 +10,8 @@ import {
   UploadedFile,
 
   Patch,
-  Req
+  Req,
+  Delete,
   
 } from '@nestjs/common';
 
@@ -32,6 +33,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { uploadStorage } from '../uploads/uploads.config.js'
 import { BadRequestException } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guards.js';
+import { Throttle } from '@nestjs/throttler';
 
 
 
@@ -78,7 +80,16 @@ export class EventsController {
   }
 
 
-  
+
+  @Throttle(
+    {
+      default: {
+        limit: 30,
+        ttl: 60000
+      }
+    }
+  )
+
   @Patch(":id")
   @UseGuards(AuthGuard("jwt"), RolesGuard)
   @Role(Roles.ADMIN, Roles.ORGANIZER)
@@ -122,7 +133,14 @@ export class EventsController {
   }
 
   
-  // @UseGuards(roleGaurds)
+  // @UseGuards(roleGaurds),
+
+  @Throttle({
+    default: {
+      limit: 30,
+      ttl: 60000,
+    }
+  })
   @UseGuards(RolesGuard, ApiKeyGuards)
   @Post()
   create(@Body() dto: CreateEventDto) {
@@ -139,6 +157,14 @@ export class EventsController {
 // }
 
 
+@Throttle(
+  {
+    default: {
+      limit: 30,
+      ttl: 60000
+    }
+  }
+)
 @Post(':id/poster')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Role(Roles.ADMIN, Roles.ORGANIZER)
@@ -170,6 +196,8 @@ export class EventsController {
     },
   }),
 )
+
+
 uploadPoster(
   @Param('id', ParseIntPipe) id: number,
   @UploadedFile() file: Express.Multer.File,
@@ -185,6 +213,23 @@ uploadPoster(
     req.user.role
   );
 }
+
+@Throttle({
+  default: {
+    limit: 30,
+    ttl: 60000,
+  }
+})
+@Delete(':id')
+@UseGuards(JwtAuthGuard, RolesGuard)
+ delete(
+  @Param("id", ParseIntPipe) id: number,
+  @Req() req: Request & { user: { userId: number; email: string; role: Roles}}
+ ){
+  return this.eventsService.deleteEvent(id, req.user)
+ }
+
+
 
 }
 

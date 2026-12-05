@@ -25,6 +25,58 @@ export class EventsService {
     private readonly usersService: UsersService
   ) {}
 
+
+
+
+  private readonly logger = new Logger(EventsService.name);
+
+async updateMail(
+  id: number,
+  dto: UpdateEventsDto,
+  user: { userId: number; email: string; roles: Roles}
+) {
+  // 1. Find event
+  const event = this.events.find(
+    (event) => event.id === id,
+  );
+
+  if (!event) {
+    throw new NotFoundException('Event not found');
+  }
+
+  // 2. Check authorization
+  if (!this.eventPolicy.canManage(user, event)) {
+    throw new NotFoundException('Event not found');
+  }
+
+  // 3. Update event first
+  Object.assign(event, dto);
+
+  // 4. Notify organizer only when another user updated it
+  if (Number(user.userId) !== Number(event.organizerId)) {
+    try {
+      const organizer = await this.usersService.findById(
+        Number(event.organizerId),
+      );
+
+      if (organizer?.email) {
+        await this.mailService.sendEventUpdated(
+          organizer.email,
+          event.title,
+        );
+      }
+    } catch (error) {
+      this.logger.error(
+        'Event updated, but organizer notification failed',
+        error instanceof Error ? error.stack : String(error),
+      );
+    }
+  }
+
+  // 5. Return updated event
+  return event;
+}
+
   private events: Event[] = [
     {
       id: 1,
@@ -450,4 +502,31 @@ async uploadPoster(
 }
 
  
+
+async deleteEvent(id: number, user: { userId: number; email: string; role: Roles}) {
+  const event = this.events.find((event) => event.id === id);
+
+  if (!event) {
+    throw new NotFoundException('Event not found');
+  }
+
+  if (!this.eventPolicy.canManage(user, event)) {
+    throw new NotFoundException('Event not found');
+  }
+
+  this.events = this.events.filter((event) => event.id !== id);
+
+  return {
+    message: 'Event deleted successfully',
+    eventId: id,
+  };
+}
+
+
+
+
+
+
+
+
 }

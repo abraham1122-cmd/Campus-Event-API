@@ -21,6 +21,7 @@ import { mkdirSync } from 'fs';
 import { randomInt } from 'crypto';
 
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guards.js";
+import { Throttle } from '@nestjs/throttler';
 
 // Ensure uploads directory exists
 const uploadDirectory = './uploads';
@@ -30,6 +31,15 @@ mkdirSync(uploadDirectory, { recursive: true });
 @Controller('uploads')
 @UseGuards(JwtAuthGuard)
 export class UploadsController {
+
+
+
+  @Throttle({
+    default: {
+      limit: 10,
+      ttl: 60000,
+    }
+  })
   @Post()
   @UseInterceptors(
     FileInterceptor('file', {
