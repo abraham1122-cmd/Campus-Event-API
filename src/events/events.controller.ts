@@ -201,7 +201,7 @@ export class EventsController {
 uploadPoster(
   @Param('id', ParseIntPipe) id: number,
   @UploadedFile() file: Express.Multer.File,
-  @Req() req: Request & { user: { id: number; email: string; role: Roles } },
+  @Req() req: Request & { user: { userId: number; email: string; roles: Roles } },
 ) {
   if (!file) {
     throw new BadRequestException('Poster file is required');
@@ -210,7 +210,7 @@ uploadPoster(
   return this.eventsService.uploadPoster(
     id,
     file,
-    req.user.role
+    req.user
   );
 }
 
@@ -224,7 +224,7 @@ uploadPoster(
 @UseGuards(JwtAuthGuard, RolesGuard)
  delete(
   @Param("id", ParseIntPipe) id: number,
-  @Req() req: Request & { user: { userId: number; email: string; role: Roles}}
+  @Req() req: Request & { user: { userId: number; email: string; roles: Roles}}
  ){
   return this.eventsService.deleteEvent(id, req.user)
  }

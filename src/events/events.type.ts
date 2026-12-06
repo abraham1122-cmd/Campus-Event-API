@@ -11,7 +11,7 @@ export type Event = {
     eventDate: string;
     category: string;
     isPublished: boolean;
-    organizerId: string;
+    organizerId: number;
     sessions: Session[];
     
 }

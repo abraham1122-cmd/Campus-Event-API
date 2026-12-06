@@ -158,3 +158,35 @@ Content-Type: application/json
   "category": "Technology 1",
   "isPublished": true
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Upload Event Poster
+POST http://localhost:3001/api/events/3/poster
+Authorization: Bearer {{organizerToken}}
+Content-Type: multipart/form-data; boundary=MyBoundary
+
+--MyBoundary
+Content-Disposition: form-data; name="file"; filename="poster.jpg"
+Content-Type: image/jpeg
+
+< ./poster.jpg
+--MyBoundary--
+
+
+### Get event by ID
+GET http://localhost:3001/api/events/2
+Authorization: Bearer {{organizerToken}}

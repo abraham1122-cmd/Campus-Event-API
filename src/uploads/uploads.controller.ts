@@ -52,13 +52,13 @@ export class UploadsController {
         const allowedTypes = [
           'image/jpeg',
           'image/png',
-          'application/pdf',
+         
         ];
 
         if (!allowedTypes.includes(file.mimetype)) {
           return callback(
             new BadRequestException(
-              'Only JPEG, PNG, and PDF files are allowed',
+              'Only JPEG, and PNG files are allowed',
             ),
             false,
           );

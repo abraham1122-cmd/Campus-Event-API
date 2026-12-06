@@ -43,14 +43,13 @@ export class AuthController {
   }
 
 
-
-  @Public()
-  @Throttle({
+@Throttle({
     default: {
       limit: 5,
       ttl: 60000,
     }
   })
+  @Public()
   @Post("login")
   login(@Body() loginDto: LoginDto) {
     return this.authService.login(

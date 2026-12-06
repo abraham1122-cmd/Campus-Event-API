@@ -1,73 +1,64 @@
 
-
-import { Injectable } from "@nestjs/common"
-
+import { Injectable } from '@nestjs/common';
+import { Roles } from '../../roles/roles.enum.js';
+import type { Event } from '../events.type.js';
 
 @Injectable()
-
 export class EventPolicy {
-    canCreate(user: any): boolean{
-        return ['ADMIN', 'ORGANIZER'].includes(user.role);
+
+  // ADMIN and ORGANIZER can create events.
+  canCreate(user: any): boolean {
+    return (
+      user.roles === Roles.ADMIN ||
+      user.roles === Roles.ORGANIZER
+    );
+  }
+
+  
+  canUpdate(user: any, event: Event): boolean {
+    return this.canManage(user, event);
+  }
+
+
+  canDelete(user: any, event: Event): boolean {
+    return this.canManage(user, event);
+  }
+
+
+  canPublish(user: any, event: Event): boolean {
+    return this.canManage(user, event);
+  }
+
+
+  canView(user: any, event: Event): boolean {
+    if (event.isPublished) {
+      return true;
     }
 
-
-    canUpdate(user: any, event: any): boolean{
-
-        if(user.role === 'ADMIN') return true;
-
-        if(user.role === 'ORGANIZER' && event.organizerId === user.id) return true;
-
-        return false;
-         
+    if (!user) {
+      return false;
     }
 
-    canDelete(user: any, event: any): boolean{
-        if(user.role === 
-            'ADMIN') return true;
-        
-            if(user.role === 'ORGANIZER' && event.organizerId === user.id) return true;
+    return this.canManage(user, event);
+  }
 
-            return false;
+ 
+  canManage(user: any, event: Event): boolean {
+    if (!user) {
+      return false;
     }
 
-    canPublish(user: any, event: any): boolean{
-
-        if(user.role === 'ADMIN') return true;
-
-        if(user.role === 'ORGANIZER' && event.organizerId === user.id) return true;
-
-        return false;
-    }
-   
-    canView(user: any, event:any): boolean{
-
-        if(event.isPublished) return true;
-
-        if(!user) return false;
-
-
-        return(user.role === 'ADMIN' || user.role === 'ORGANIZER'
-             && event.organizerId === user.id)
-            
-     
+    if (user.role === "admin") {
+      return true;
     }
 
-    canManage(user: any, event: any): boolean{
-        if(user.role === 'ADMIN') return true;
-
-        if(user.role === 'ORGANIZER'
-            && event.organizerId === user.id) return true;
-        
-            return false;
+    if (
+      user.role === "organizer" &&
+      Number(user.userId) === Number(event.organizerId)
+    ) {
+      return true;
     }
 
-
-
-
-
-
-
-
-
+    return false;
+  }
 }
-

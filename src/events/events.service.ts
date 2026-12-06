@@ -17,6 +17,7 @@ import { UsersService } from '../users/users.service.js';
 import { Logger} from '@nestjs/common';
 
 
+
 @Injectable()
 export class EventsService {
 
@@ -87,7 +88,7 @@ async updateMail(
       eventDate: "2026-12-15T09:00:00.000Z",
       category: 'community',
       isPublished: false,
-      organizerId: "1",
+      organizerId: 1,
 
         sessions: [
       {
@@ -110,7 +111,7 @@ async updateMail(
       eventDate: '2026-12-12',
       category: 'Science and Technology',
       isPublished: true,
-        organizerId: "101",
+        organizerId: 2,
          sessions: [
       {
         id: 1,
@@ -139,7 +140,7 @@ async updateMail(
       eventDate: '2026-11-12',
       category: 'Shopping',
       isPublished: true,
-        organizerId: "101",
+        organizerId: 1,
 
          sessions: [
       {
@@ -162,7 +163,7 @@ async updateMail(
       eventDate: '2026-11-30',
       category: 'community',
       isPublished: false,
-        organizerId: "1",
+        organizerId: 1,
 
           sessions: [
       {
@@ -185,7 +186,7 @@ async updateMail(
       eventDate: '2027-10-12',
       category: 'celebration',
       isPublished: true,
-        organizerId: "102",
+        organizerId: 102,
 
           sessions: [
       {
@@ -462,17 +463,15 @@ updateSession(id: number, sessionId: number, updateSessionDto: UpdateSessionDto,
 }
 
 
-
-
-
-
-
 async uploadPoster(
   eventId: number,
   file: Express.Multer.File,
-  user: Roles,
+  user: {userId: number; email: string; roles:Roles},
 ) {
   try {
+
+//     console.log('Upload eventId:', eventId);
+// console.log('Available event IDs:', this.events.map(e => e.id));
     // 1. Find event
     const event = this.events.find(
       (event) => event.id === eventId,
@@ -483,7 +482,14 @@ async uploadPoster(
     }
 
     // 2. Check authorization
-    if (!this.eventPolicy.canManage(user, event)) {
+
+
+    console.log('User role:', user);
+console.log('Event organizer ID:', event.organizerId);
+console.log('Can manage:', this.eventPolicy.canManage(user, event));
+
+
+    if (!this.eventPolicy.canManage(user, event)){
       throw new NotFoundException('Event not found');
     }
 
@@ -506,7 +512,7 @@ async uploadPoster(
 
  
 
-async deleteEvent(id: number, user: { userId: number; email: string; role: Roles}) {
+async deleteEvent(id: number, user: { userId: number; email: string; roles: Roles}) {
   const event = this.events.find((event) => event.id === id);
 
   if (!event) {

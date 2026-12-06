@@ -40,7 +40,7 @@ export class CreateEventDto {
   
   @IsString()
   @IsNotEmpty()
-  organizerId!: string;
+  organizerId!: number;
 
     @IsString()
   @IsNotEmpty()
