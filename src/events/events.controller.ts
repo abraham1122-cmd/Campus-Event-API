@@ -96,9 +96,9 @@ export class EventsController {
   updateEvent(
     @Param("id", ParseIntPipe) id: number,
     @Body() updateEventsDto: UpdateEventsDto,
-    @Req() req: Request & { user: { id: number; email: string; role: Roles }}
+    @Req() req: Request & { user: { userId: number; email: string; roles: Roles }}
   ) {
-    return this.eventsService.update(
+    return this.eventsService.updateMail(
       id,
       updateEventsDto,
       req.user

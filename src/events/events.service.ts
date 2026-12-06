@@ -54,10 +54,10 @@ async updateMail(
   Object.assign(event, dto);
 
   // 4. Notify organizer only when another user updated it
-  if (Number(user.userId) !== Number(event.organizerId)) {
+  if (user.userId !== event.organizerId) {
     try {
       const organizer = await this.usersService.findById(
-        Number(event.organizerId),
+        (event.organizerId),
       );
 
       if (organizer?.email) {
